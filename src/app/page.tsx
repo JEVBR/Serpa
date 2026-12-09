@@ -13,7 +13,10 @@ export default function Home() {
         if (!res.ok) {
           throw new Error(data.error || "Failed to load message");
         }
-        setMessage(data.message ?? "Hello world");
+        if (!data.message) {
+          throw new Error("Greeting not found");
+        }
+        setMessage(data.message);
       })
       .catch((err: unknown) => {
         setError(err instanceof Error ? err.message : "Failed to load message");
@@ -22,7 +25,7 @@ export default function Home() {
 
   return (
     <main style={{ fontFamily: "sans-serif", padding: "2rem" }}>
-      <h1>{error ? "Hello world" : message}</h1>
+      <h1>{error ? "Error" : message}</h1>
       {error ? <p>{error}</p> : null}
     </main>
   );
